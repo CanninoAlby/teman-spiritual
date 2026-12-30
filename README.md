@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Teman Spiritual
 
-## Getting Started
+Prototype streaming chat app in Indonesian built with Next.js 16, React 19, and the Vercel AI SDK (`ai` v6) using Gemini (`gemini-3.1-flash-lite`).
 
-First, run the development server:
+It provides an Indonesian-language conversational interface styled with Tailwind CSS v4 and shadcn/ui components, using an Islamic perspective and tone configured in the API route.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Next.js 16 (App Router) and React 19
+- TypeScript
+- Vercel AI SDK (`ai`, `@ai-sdk/google`, `@ai-sdk/react`)
+- Tailwind CSS v4, shadcn/ui, Lucide Icons
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Current status
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This is an early prototype:
 
-## Learn More
+- `src/app/api/chat/route.ts` runs a single-step `ToolLoopAgent` (`maxSteps: 1`, `tools: {}`) backed by `@ai-sdk/google`.
+- `src/app/page.tsx` handles streaming chat and includes UI rendering for a `getQuranVerse` tool invocation card (not yet wired to a backend tool).
+- `@supabase/ssr`, `@supabase/supabase-js`, and `@ai-sdk/openai` are installed in `package.json` but not yet connected in the route.
 
-To learn more about Next.js, take a look at the following resources:
+## Local setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Install dependencies:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+2. Set your Gemini API key in `.env.local`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```env
+   GOOGLE_GENERATIVE_AI_API_KEY=your_key_here
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. Start the dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open `http://localhost:3000`.
+
+## Scripts
+
+- `npm run dev`: start Next.js development server
+- `npm run build`: build for production
+- `npm run start`: run the production build
+- `npm run lint`: run ESLint
